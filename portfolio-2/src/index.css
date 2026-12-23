@@ -1,0 +1,185 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-mint: #f5f9f5;
+  --color-mist: #e6efe8;
+  --color-sage: #b9cfc0;
+  --color-forest: #1f3d33;
+  --color-muted: #4b6357;
+  --color-line: #cbdbd0;
+  --color-apricot: #f2a27a;
+  --color-clay: #a5472a;
+  --color-butter: #f6d57e;
+  --font-sans: 'Nunito Sans Variable', system-ui, sans-serif;
+  --font-display: 'Gabarito Variable', system-ui, sans-serif;
+  --font-code: 'DM Mono', ui-monospace, monospace;
+}
+
+:root {
+  --pad: clamp(1.25rem, 5vw, 6rem);
+  --sec: clamp(3.5rem, 5.5vw, 6rem);
+  --head: 4rem;
+}
+
+html {
+  font-size: clamp(16px, 9.4px + 0.46vw, 22px);
+  background: var(--color-mint);
+  color: var(--color-forest);
+  scroll-padding-top: var(--head);
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-clay);
+    outline-offset: 3px;
+  }
+
+  .on-dark :focus-visible,
+  #haqimda :focus-visible {
+    outline-color: var(--color-butter);
+  }
+}
+
+@layer components {
+  .skip {
+    position: fixed;
+    top: -10rem;
+    left: 1rem;
+    z-index: 50;
+    border-radius: 999px;
+    background: var(--color-forest);
+    color: var(--color-mint);
+    padding: 0.75rem 1.25rem;
+    font-weight: 700;
+  }
+  .skip:focus {
+    top: 0.5rem;
+  }
+
+  .section {
+    padding: var(--sec) var(--pad);
+  }
+
+  /* chapda sarlavha, o‘ngda mazmun */
+  .split {
+    display: grid;
+    gap: 1.5rem 3rem;
+  }
+  @media (min-width: 64rem) {
+    .split {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    }
+  }
+
+  .title {
+    font-size: clamp(2rem, 3vw, 3.25rem);
+    line-height: 1.1;
+    font-weight: 700;
+  }
+
+  .btn {
+    display: inline-flex;
+    min-height: 2.75rem;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1.5px solid transparent;
+    border-radius: 999px;
+    padding: 0.5rem 1.35rem;
+    font-weight: 700;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+  .btn:active {
+    translate: 0 1px;
+  }
+  .btn-primary {
+    background: var(--color-forest);
+    color: var(--color-mint);
+  }
+  .btn-primary:hover {
+    background: #2f5a4b;
+  }
+  .btn-line {
+    border-color: currentColor;
+  }
+  .btn-line:hover {
+    background: var(--color-mist);
+  }
+
+  .link {
+    text-decoration: underline;
+    text-decoration-color: var(--color-clay);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
+  }
+
+  .topic {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    align-items: center;
+    gap: 0.75rem;
+    border-radius: 1rem;
+    padding: 0.6rem 0.5rem;
+    text-align: left;
+  }
+  .topic:hover {
+    background: var(--color-mist);
+  }
+  .topic[aria-pressed='true'] {
+    background: var(--color-mist);
+    box-shadow: inset 0 0 0 2px var(--color-forest);
+  }
+}
+
+/* mavzu chizmalari: ustiga borilganda ishlaydi */
+.demo * {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* bir martalik sahna: kod yoziladi, sahifa paydo bo‘ladi */
+  .typed {
+    animation: type 0.5s steps(18, end) backwards;
+  }
+
+  .built {
+    animation: build 0.5s ease-out backwards;
+  }
+
+  .demo * {
+    transition: all 0.4s ease;
+  }
+
+  @keyframes type {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  @keyframes build {
+    from {
+      opacity: 0;
+      translate: 0 8px;
+    }
+  }
+}
